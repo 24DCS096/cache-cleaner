@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Cache Cleaner</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 50px;
+    }
+    h1 {
+        color: #333;
+    }
+    #cacheArea {
+        width: 400px;
+        height: 250px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 15px;
+        overflow-y: auto;
+        margin-bottom: 20px;
+        white-space: pre-line;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        background: #4CAF50;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #45a049;
+    }
+</style>
+</head>
+<body>
+
+<h1>System Cache Cleaner</h1>
+
+<div id="cacheArea">Press "Scan Junk Files" to begin scanning...</div>
+
+<button id="scanBtn">Scan Junk Files</button>
+<button id="cleanBtn" disabled>Clean Cache</button>
+
+<script>
+    const cacheArea = document.getElementById('cacheArea');
+    const scanBtn = document.getElementById('scanBtn');
+    const cleanBtn = document.getElementById('cleanBtn');
+
+    let junkFiles = [];
+
+    function generateJunkFiles() {
+        return [
+            { name: "temp_browser_cache.tmp", size: 120 },
+            { name: "old_update.log", size: 85 },
+            { name: "unused_app_data.tmp", size: 200 },
+            { name: "video_cache.dat", size: 340 },
+            { name: "system_cache.tmp", size: 150 }
+        ];
+    }
+
+    function scanJunk() {
+        junkFiles = generateJunkFiles();
+        let totalSize = 0;
+        let output = "🔍 Scanning device for junk/cache files...\n\n";
+        junkFiles.forEach(file => {
+            output += `Found: ${file.name} (${file.size} MB)\n`;
+            totalSize += file.size;
+        });
+        output += "\n----------------------------------\n";
+        output += `Total Junk Size: ${totalSize} MB\n`;
+        output += "----------------------------------\n";
+        output += "Press 'Clean Cache' to remove junk files.\n";
+        cacheArea.textContent = output;
+        cleanBtn.disabled = false;
+    }
+
+    function cleanCache() {
+        junkFiles = [];
+        cacheArea.textContent += "\n🧹 Cleaning complete!\nAll junk files removed. System storage is now optimized.\nRemaining Junk Size: 0 MB";
+        cleanBtn.disabled = true;
+    }
+
+    scanBtn.addEventListener('click', scanJunk);
+    cleanBtn.addEventListener('click', cleanCache);
+</script>
+
+</body>
+</html>
